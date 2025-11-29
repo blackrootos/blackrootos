@@ -1,0 +1,56 @@
+# Blackroot OS Shell Configuration
+
+# Show neofetch on login (non-interactive shells skip this)
+if [ -t 0 ] && [ -z "$SSH_CONNECTION" ] || [ -n "$SSH_CONNECTION" ]; then
+    if command -v neofetch &> /dev/null; then
+        # Only show on login, not every new terminal
+        if [ -z "$BLACKROOT_NEOFETCH_SHOWN" ]; then
+            neofetch
+            export BLACKROOT_NEOFETCH_SHOWN=1
+        fi
+    fi
+fi
+
+# Blackroot OS Prompt
+# Custom prompt with Solana theme
+if [ -n "$PS1" ]; then
+    # Colors
+    BLACKROOT_COLOR_RESET='\[\033[0m\]'
+    BLACKROOT_COLOR_USER='\[\033[1;32m\]'
+    BLACKROOT_COLOR_HOST='\[\033[1;36m\]'
+    BLACKROOT_COLOR_PATH='\[\033[1;33m\]'
+    BLACKROOT_COLOR_PROMPT='\[\033[1;35m\]'
+    
+    # Set prompt
+    PS1="${BLACKROOT_COLOR_USER}\u${BLACKROOT_COLOR_RESET}@${BLACKROOT_COLOR_HOST}\h${BLACKROOT_COLOR_RESET}:${BLACKROOT_COLOR_PATH}\w${BLACKROOT_COLOR_RESET}${BLACKROOT_COLOR_PROMPT}$ ${BLACKROOT_COLOR_RESET}"
+    
+    # Show Solana CLI version in prompt if available
+    if command -v solana &> /dev/null; then
+        export PS1="${BLACKROOT_COLOR_USER}\u${BLACKROOT_COLOR_RESET}@${BLACKROOT_COLOR_HOST}\h${BLACKROOT_COLOR_RESET}:${BLACKROOT_COLOR_PATH}\w${BLACKROOT_COLOR_RESET} ${BLACKROOT_COLOR_PROMPT}[solana]${BLACKROOT_COLOR_RESET}\n${BLACKROOT_COLOR_PROMPT}$ ${BLACKROOT_COLOR_RESET}"
+    fi
+fi
+
+# Solana environment helper functions
+if command -v solana &> /dev/null; then
+    # Quick Solana cluster switching
+    alias solana-dev='solana config set --url https://api.devnet.solana.com'
+    alias solana-main='solana config set --url https://api.mainnet-beta.solana.com'
+    alias solana-local='solana config set --url http://localhost:8899'
+    
+    # Show current Solana configuration
+    alias solana-info='solana config get'
+fi
+
+# Blackroot OS information
+alias blackroot-info='echo "Blackroot OS - The Solana Native Operating System" && echo "Built on: $(lsb_release -d | cut -f2)" && echo "Solana CLI: $(solana --version 2>/dev/null || echo "Not installed")"'
+
+# Convenience aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Show Blackroot ASCII art
+alias blackroot-art='cat /etc/blackroot/ascii.txt 2>/dev/null || echo "Blackroot OS ASCII art not found"'
+

@@ -1,0 +1,24 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║     ██████╗ ██╗      █████╗  ██████╗██╗  ██╗██████╗  ██████╗ ║
+║     ██╔══██╗██║     ██╔══██╗██╔════╝██║ ██╔╝██╔══██╗██╔═══██╗║
+║     ██████╔╝██║     ███████║██║     █████╔╝ ██████╔╝██║   ██║║
+║     ██╔══██╗██║     ██╔══██║██║     ██╔═██╗ ██╔══██╗██║   ██║║
+║     ██████╔╝███████╗██║  ██║╚██████╗██║  ██╗██████╔╝╚██████╔╝║
+║     ╚═════╝ ╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ║
+║                                                              ║
+║              The Solana Native Operating System              ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+Welcome to Blackroot OS
+
+Built on Ubuntu/Debian Linux
+Solana tooling and development environment pre-configured
+
+Documentation: /usr/share/doc/blackroot-os/
+Configuration: /etc/blackroot/
+
+For system information, run: neofetch
+
